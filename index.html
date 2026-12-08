@@ -362,6 +362,9 @@
       .replace(/\[\[(.+?)\]\]/g,'$1');
   }
   var CHAP = /^\s*(?:#{1,4}\s*)?(?:\*\*)?\s*(?:PART\s+[IVX\d]+[:.·\s-]*)?CHAPTER\s+(\d+)\s*[:.·\-]?\s*(.*?)(?:\*\*)?\s*$/i;
+  // The calculator prompts ask for chapter headings as "## 1. The Deepest Want" (no word "Chapter").
+  // Only a line that starts with # counts, so the numbered moves ("1. ...") stay a card list.
+  var CHAPN = /^\s*#{1,4}\s*(?:\*\*)?\s*(\d{1,2})\s*[.:)]\s+(.+?)(?:\*\*)?\s*$/;
   var HEAD = /^\s*#{1,4}\s*(.+?)\s*$/;
   var FACT = /^\s*(?:[-*•]\s*)?\*\*(.+?):?\*\*\s*[:–-]?\s*(.+?)\s*$/;
   var FACT2= /^\s*([A-Z][A-Za-z '\/()]{2,30}):\s+(.{2,})$/;
@@ -385,7 +388,7 @@
       if(/^([-*_])\1{2,}$/.test(line.replace(/\s/g,''))){ i++; continue; }
       var m;
 
-      if((m = line.match(CHAP))){
+      if((m = line.match(CHAP)) || (m = line.match(CHAPN))){
         chapterSeen++;
         if(chapterSeen > 1) out.push('<div class="orn">&#10047;</div>');
         out.push('<h2 class="chapter"><span class="num">'+String(m[1]).padStart(2,'0')+
